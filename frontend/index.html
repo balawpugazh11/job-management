@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Management Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container">
+            <h1 class="logo">Job<span>Management</span></h1>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#" class="active">Find Jobs</a></li>
+                    <li><a href="#">Companies</a></li>
+                    <li><a href="#">Post a Job</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container main-content">
+        <section class="hero">
+            <h2>Find Your Dream Job Today</h2>
+            <p>Explore thousands of exciting opportunities with top companies.</p>
+        </section>
+
+        <!-- Container for the List of Jobs -->
+        <section class="job-container">
+            <div class="job-list-header">
+                <h3>Latest Opportunities</h3>
+                <div class="view-controls">
+                    <button id="btn-grid" class="active"><i class="fas fa-th-large"></i> Grid</button>
+                    <button id="btn-list"><i class="fas fa-list"></i> List</button>
+                </div>
+            </div>
+            
+            <!-- Jobs will be injected here via app.js -->
+            <div id="job-board" class="job-board grid-view"></div>
+        </section>
+    </main>
+
+    <!-- Job Details Modal -->
+    <div id="job-modal" class="modal">
+        <div class="modal-content">
+            <span id="close-modal" class="close-btn">&times;</span>
+            <div id="modal-body" class="modal-body">
+                <!-- Details injected dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Job Management Portal. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
