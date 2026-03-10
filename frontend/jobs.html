@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareerPath | Jobs</title>
+  <link rel="stylesheet" href="./style.css" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+
+<body>
+  <header class="site-navbar">
+    <div class="nav-container">
+      <div class="nav-left">
+        <a href="./index.html" class="nav-logo">
+          <div class="brand-icon"><i class="fas fa-briefcase"></i></div>
+          <span class="brand-text">CareerPath</span>
+        </a>
+        <nav class="nav-menu">
+          <ul>
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="#jobs" class="active">Jobs</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="nav-center">
+        <div class="search-bar">
+          <input type="text" id="searchInput" placeholder="Search by role, skill, or company..."
+            style="padding-left: 1.5rem" />
+
+          <div class="nav-divider"></div>
+
+          <select id="locationFilter">
+            <option value="">All Locations</option>
+            <option value="Remote">Remote</option>
+            <option value="Bangalore">Bangalore</option>
+            <option value="Hyderabad">Hyderabad</option>
+            <option value="Pune">Pune</option>
+            <option value="Mumbai">Mumbai</option>
+            <option value="Chennai">Chennai</option>
+            <option value="Delhi">Delhi</option>
+          </select>
+
+          <div class="nav-divider"></div>
+
+          <select id="typeFilter">
+            <option value="">All Job Types</option>
+            <option value="Full-time">Full-time</option>
+            <option value="Part-time">Part-time</option>
+            <option value="Contract">Contract</option>
+            <option value="Freelance">Freelance</option>
+            <option value="Internship">Internship</option>
+          </select>
+
+          <button class="search-btn" id="navSearchTriggerBtn">
+            <i class="fas fa-search"></i>
+          </button>
+        </div>
+      </div>
+      <div class="nav-right" style="display: flex; align-items: center; gap: 1rem">
+        <!-- Auth Buttons (Uncomment to enable)
+                <a href="./login.html" class="btn btn-outline" style="padding: 0.5rem 1.25rem; font-weight: 500; border-radius: 6px;">Log In</a>
+                <a href="./signup.html" class="btn btn-primary" style="padding: 0.5rem 1.25rem; font-weight: 500; border-radius: 6px;">Sign Up</a>
+                <button class="btn btn-outline" style="padding: 0.5rem 1.25rem; font-weight: 500; border-radius: 6px;">Log Out</button>
+                -->
+
+        <a href="#profile" class="profile-icon" style="
+              width: 40px;
+              height: 40px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              border-radius: 50%;
+              background: var(--surface);
+              border: 1px solid var(--border);
+              color: var(--text-main);
+              transition: all 0.2s ease;
+              text-decoration: none;
+            ">
+          <i class="fas fa-user"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="hero hero-modern hero-jobs-page">
+      <h2>Find Your Dream Job</h2>
+      <p>
+        Browse thousands of live job openings and discover your next role.
+      </p>
+    </section>
+
+    <div id="activeFilters" class="filter-chips-container"
+      style="max-width: 900px; margin: 1rem auto 0 auto; display: none">
+      <!-- Filter chips will be dynamically rendered here -->
+    </div>
+
+    <!-- Jobs Listing Section (populated from recruiter postings) -->
+    <section id="jobs" class="section" style="margin-bottom: 5rem">
+      <div class="section-header">
+        <h2><i class="fas fa-briefcase"></i> Latest Job Openings</h2>
+        <div class="controls">
+          <span id="jobsCount">Loading jobs...</span>
+        </div>
+      </div>
+
+      <div id="jobsLoading" class="loading-spinner" style="display: none">
+        <i class="fas fa-spinner fa-spin"></i> Fetching jobs...
+      </div>
+
+      <div id="jobsList" class="job-board" style="margin-top: 1.5rem">
+        <!-- Jobs will be injected here by index.js -->
+      </div>
+
+      <div id="loadMoreContainer" class="load-more-container" style="display: none">
+        <button class="load-more-btn" onclick="loadMoreJobs()">
+          Load More Roles
+          <i class="fas fa-chevron-down" style="margin-left: 5px"></i>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 CareerPath. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Job Details Modal -->
+  <div id="jobModal" class="modal">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeJobModal()">&times;</button>
+      <div class="modal-header">
+        <div id="modalLogo" class="job-card-logo" style="margin-bottom: 0"></div>
+        <div class="modal-title-area">
+          <h2 id="modalTitle">Job Title</h2>
+          <div id="modalCompany" class="modal-company-name">Company Name</div>
+          <div id="modalLocation" style="
+                color: var(--text-secondary);
+                font-size: 0.9rem;
+                margin-top: 0.25rem;
+              ">
+            <i class="fas fa-map-marker-alt"></i> Location
+          </div>
+        </div>
+      </div>
+      <div class="modal-body" style="padding: 2rem">
+        <div id="modalTags" class="job-card-tags" style="margin-bottom: 1.5rem"></div>
+        <h3 style="
+              margin-bottom: 1rem;
+              color: var(--text-main);
+              font-size: 1.1rem;
+            ">
+          Description
+        </h3>
+        <div id="modalDescription" style="
+              color: var(--text-secondary);
+              line-height: 1.6;
+              font-size: 0.95rem;
+              margin-bottom: 1.5rem;
+              white-space: pre-wrap;
+            "></div>
+        <div style="
+              padding: 1rem;
+              background: var(--surface);
+              border-radius: 8px;
+              border: 1px solid var(--border);
+              font-size: 0.85rem;
+              color: var(--text-muted);
+              display: flex;
+              justify-content: space-between;
+            ">
+          <span id="modalPosted">Posted: </span>
+          <span>
+            <span id="modalApplied"><i class="fas fa-user-check"></i></span>
+          </span>
+        </div>
+      </div>
+      <div class="modal-footer" style="
+            padding: 1.5rem 2rem;
+            border-top: 1px solid var(--border);
+            background: var(--surface);
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+          ">
+        <button class="btn btn-outline" onclick="closeJobModal()">
+          Close
+        </button>
+        <div id="modalApplyBtnContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="jobs.js"></script>
+</body>
+
+</html>
