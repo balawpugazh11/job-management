@@ -13,8 +13,21 @@ const searchBtn = document.getElementById("searchBtn");
 
 async function initJobsPage() {
   if (!jobsList || !jobsLoading || !jobsCount) return;
+  
+  // Read query param if it exists
+  const urlParams = new URLSearchParams(window.location.search);
+  const query = urlParams.get('q');
+  if (query && searchInput) {
+    searchInput.value = query;
+  }
+
   setupSearchFilters();
   await fetchJobsForFrontend();
+  
+  // If there was a query, filter immediately after fetch
+  if (query) {
+    filterJobs();
+  }
 }
 
 function setupSearchFilters() {
@@ -50,22 +63,20 @@ function filterJobs() {
   const tFilter = (typeFilter?.value || "").toLowerCase();
 
   const filtered = jobs.filter((job) => {
-    const titleMatch =
-      !searchTerm ||
-      (job.title && job.title.toLowerCase().includes(searchTerm)) ||
-      (job.role_name && job.role_name.toLowerCase().includes(searchTerm)) ||
-      (job.company && job.company.toLowerCase().includes(searchTerm));
+    const searchContent = [
+      job.title,
+      job.company,
+      job.role_name,
+      job.description,
+      ...(job.tags || [])
+    ].filter(Boolean).join(" ").toLowerCase();
 
-    const locMatch =
-      !locFilter ||
-      (job.location && job.location.toLowerCase().includes(locFilter)) ||
-      (locFilter === "remote" &&
-        job.location &&
-        job.location.toLowerCase().includes("remote"));
+    const titleMatch = !searchTerm || searchContent.includes(searchTerm);
 
-    const typeMatch =
-      !tFilter ||
-      (job.job_type && job.job_type.toLowerCase().includes(tFilter));
+    const locFilterMatch = (job.location || "").toLowerCase().includes(locFilter);
+    const locMatch = !locFilter || locFilterMatch || (locFilter === "remote" && (job.location || "").toLowerCase().includes("remote"));
+
+    const typeMatch = !tFilter || (job.job_type && job.job_type.toLowerCase().includes(tFilter));
 
     return titleMatch && locMatch && typeMatch;
   });
@@ -123,75 +134,16 @@ window.loadMoreJobs = function () {
   renderJobsForFrontend(true);
 };
 
-const sampleJobs = [
-  {
-    id: 1,
-    title: "Senior Frontend Engineer",
-    company: "TechCorp India",
-    location: "Bangalore",
-    job_type: "Full-time",
-    salary: "₹18,00,000 - ₹24,00,000",
-    role_name: "Frontend",
-    description:
-      "We are looking for an experienced frontend engineer to build beautiful, responsive user interfaces using modern frameworks like React and Vue.",
-    created_at: new Date(Date.now() - 86400000 * 2).toISOString(),
-  },
-  {
-    id: 2,
-    title: "Backend Developer",
-    company: "InnovateTech",
-    location: "Remote",
-    job_type: "Contract",
-    salary: "₹12,00,000 - ₹16,00,000",
-    role_name: "Backend",
-    description:
-      "Join our core team to design and implement highly scalable backend systems using Node.js, Express, and PostgreSQL. Extensive experience with microservices required.",
-    created_at: new Date(Date.now() - 86400000 * 5).toISOString(),
-  },
-  {
-    id: 3,
-    title: "Product Designer UI/UX",
-    company: "DesignHub",
-    location: "Pune",
-    job_type: "Full-time",
-    salary: "₹10,00,000 - ₹15,00,000",
-    role_name: "Design",
-    description:
-      "Are you passionate about user experience? We need a talented product designer to collaborate with our engineering team to create seamless, intuitive, and modern user interaces.",
-    created_at: new Date(Date.now() - 86400000 * 1).toISOString(),
-  },
-  {
-    id: 4,
-    title: "Data Scientist",
-    company: "DataWorks Analytics",
-    location: "Hyderabad",
-    job_type: "Full-time",
-    salary: "₹20,00,000 - ₹30,00,000",
-    role_name: "Data",
-    description:
-      "Looking for an analytical mind to interpret complex datasets and build predictive models that drive strategic business decisions. Python and machine learning experience is a must.",
-    created_at: new Date(Date.now() - 86400000 * 10).toISOString(),
-  },
-  {
-    id: 5,
-    title: "Marketing Intern",
-    company: "GrowthGenius",
-    location: "Mumbai",
-    job_type: "Internship",
-    salary: "₹15,000 - ₹25,000 / month",
-    role_name: "Marketing",
-    description:
-      "Kickstart your career by joining our dynamic marketing force. You'll help execute campaigns, track engagement metrics, and learn the ins and outs of digital marketing.",
-    created_at: new Date(Date.now() - 86400000 * 3).toISOString(),
-  },
-];
+const oldSampleJobs = []; // Sample jobs preserved for posterity but no longer used directly in init
 
 async function fetchJobsForFrontend() {
   showJobsLoading(true);
   try {
     // Simulated network delay
     await new Promise((resolve) => setTimeout(resolve, 800));
-    jobs = advancedSampleJobs; // Using 14 elements to demo pagination properly
+    
+    // Use SharedData helper
+    jobs = SharedData.getJobs();
     currentFilteredJobs = jobs;
     renderJobsForFrontend();
   } catch (err) {
@@ -209,71 +161,19 @@ async function fetchJobsForFrontend() {
   }
 }
 
-const advancedSampleJobs = Array.from({ length: 14 }, (_, i) => ({
-  id: i + 1,
-  title: [
-    "Senior Frontend Engineer",
-    "Backend Developer",
-    "Product Designer UI/UX",
-    "Data Scientist",
-    "Marketing Manager",
-    "DevOps Engineer",
-    "Full Stack Developer",
-    "UX Researcher",
-  ][i % 8],
-  company: [
-    "TechCorp India",
-    "InnovateTech",
-    "DesignHub",
-    "DataWorks",
-    "GrowthGen",
-    "CloudSys",
-    "StartupInc",
-  ][i % 7],
-  location: [
-    "Bangalore",
-    "Remote",
-    "Pune",
-    "Hyderabad",
-    "Mumbai",
-    "Chennai",
-    "Delhi",
-  ][i % 7],
-  job_type: [
-    "Full-time",
-    "Contract",
-    "Full-time",
-    "Full-time",
-    "Internship",
-    "Freelance",
-    "Part-time",
-  ][i % 7],
-  salary: [
-    "₹18,00,000 - ₹24,00,000",
-    "₹12,00,000 - ₹16,00,000",
-    "₹10,00,000 - ₹15,00,000",
-    "₹20,00,000 - ₹30,00,000",
-    "₹15,000 - ₹25,000 / month",
-    "₹25,00,000 - ₹35,00,000",
-  ][i % 6],
-  role_name: ["Frontend", "Backend", "Design", "Data", "Marketing", "DevOps"][
-    i % 6
-  ],
-  description:
-    "We are currently seeking an experienced and dedicated professional to join our rapidly scaling team. In this role, you will be responsible for creating, testing, and deploying cutting-edge solutions while collaborating with our global, cross-functional partners.",
-  created_at: new Date(Date.now() - 86400000 * (i * 2 + 1)).toISOString(),
-}));
-
 function renderJobsForFrontend(append = false) {
   if (!append) jobsList.innerHTML = "";
 
   if (!currentFilteredJobs || currentFilteredJobs.length === 0) {
     jobsCount.textContent = "No jobs found matching your criteria";
     jobsList.innerHTML = `
-            <div style="text-align: center; padding: 2rem; color: var(--text-muted); grid-column: 1/-1;">
-                <i class="fas fa-search" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.5;"></i>
-                <h3>No jobs found</h3>
-                <p style="font-size: 0.9rem;">Try adjusting your search filters or check back later.</p>
+            <div style="text-align: center; padding: 4rem 2rem; color: var(--text-muted); grid-column: 1/-1; background: var(--surface); border-radius: 16px; border: 1px dashed var(--border);">
+                <i class="fas fa-search-minus" style="font-size: 4rem; margin-bottom: 1.5rem; opacity: 0.3;"></i>
+                <h3 style="font-size: 1.5rem; color: var(--text-main); margin-bottom: 0.75rem;">No matches found</h3>
+                <p style="font-size: 1rem; margin-bottom: 2rem; max-width: 400px; margin-inline: auto;">We couldn't find any jobs matching your search. Try clearing your filters or searching for something else.</p>
+                <button class="btn btn-primary" onclick="clearAllFilters()">
+                    <i class="fas fa-undo" style="margin-right: 8px;"></i> Clear All Filters
+                </button>
             </div>
         `;
     document.getElementById("loadMoreContainer").style.display = "none";
@@ -296,13 +196,20 @@ function renderJobsForFrontend(append = false) {
 
     const logoUrl = job.logo_url || "";
     const hasLogo = logoUrl && logoUrl.trim() !== "";
+    
+    // Generate initials for placeholder
+    const companyName = job.company || "Company";
+    const initials = companyName.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+    const colors = ['#4a6cf7', '#00c985', '#facc15', '#ef4444', '#8b5cf6', '#ec4899'];
+    const colorIndex = (companyName.length % colors.length);
+    const avatarColor = colors[colorIndex];
 
     card.innerHTML = `
             <div class="job-card-header">
                 ${
                   hasLogo
                     ? `<img src="${logoUrl}" alt="${job.company || "Company"} logo" class="job-card-logo" onerror="this.style.display='none'">`
-                    : `<div class="job-card-logo-placeholder"><i class="fas fa-building"></i></div>`
+                    : `<div class="job-card-logo-placeholder" style="background: ${avatarColor}20; color: ${avatarColor}; border-color: ${avatarColor}40; font-weight: 800; font-size: 1.25rem;">${initials}</div>`
                 }
                 <div>
                     <h3 class="job-card-title">${job.title || "Untitled Role"}</h3>
@@ -386,17 +293,25 @@ window.applyToJob = async function (jobId) {
 
   modalBody.innerHTML = `
         <form id="applicationForm" class="modern-form-group">
-            <div>
-                <label>Full Name</label>
-                <input type="text" class="modern-form-input" required placeholder="John Doe">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div>
+                    <label>Full Name</label>
+                    <input type="text" class="modern-form-input" required placeholder="John Doe">
+                </div>
+                <div>
+                    <label>Phone Number</label>
+                    <input type="tel" class="modern-form-input" required placeholder="+91 98765 43210" pattern="[0-9+ ]{10,15}">
+                </div>
             </div>
             <div>
                 <label>Email Address</label>
                 <input type="email" class="modern-form-input" required placeholder="name@example.com">
             </div>
             <div>
-                <label>Resume URL (or Portfolio)</label>
-                <input type="url" class="modern-form-input" required placeholder="https://linkedin.com/in/johndoe">
+                <label>Upload Resume (.pdf, .doc)</label>
+                <div style="position: relative;">
+                    <input type="file" class="modern-form-input" required accept=".pdf,.doc,.docx" style="padding: 1.5rem 1rem; border: 2px dashed var(--border); text-align: center; cursor: pointer;">
+                </div>
             </div>
             <div>
                 <label>Cover Letter / Pitch</label>
@@ -419,8 +334,8 @@ window.applyToJob = async function (jobId) {
 window.submitApplication = async function (jobId) {
   const form = document.getElementById("applicationForm");
   const submitBtn = document.getElementById("submitApplicationBtn");
+  const job = jobs.find(j => j.id == jobId);
 
-  // Quick validation
   if (!form.checkValidity()) {
     form.reportValidity();
     return;
@@ -430,13 +345,20 @@ window.submitApplication = async function (jobId) {
   submitBtn.disabled = true;
 
   try {
-    // Mocking API call latency
     await new Promise((resolve) => setTimeout(resolve, 1500));
 
-    // Success State
+    // Save using helper
+        SharedData.applyForJob({
+            jobId: job.id,
+            jobTitle: job.title,
+            company: job.company,
+            applicantName: form.querySelectorAll('input')[0].value,
+            applicantPhone: form.querySelectorAll('input')[1].value,
+            applicantEmail: form.querySelectorAll('input')[2].value
+        });
+
     const modalBody = document.querySelector("#jobModal .modal-body");
-    document.getElementById("modalTitle").textContent =
-      `Application Successful!`;
+    document.getElementById("modalTitle").textContent = `Application Successful!`;
     modalBody.innerHTML = `
             <div style="text-align: center; padding: 2rem 0;">
                 <div style="width: 80px; height: 80px; background: rgba(34, 197, 94, 0.1); color: var(--success, #22c55e); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; margin: 0 auto 1.5rem auto;">
@@ -457,59 +379,8 @@ window.submitApplication = async function (jobId) {
 };
 
 window.viewJobDetails = function (jobId) {
-  if (!jobId || !jobs) return;
-  const job = jobs.find((j) => j.id === jobId);
-  if (!job) return;
-
-  const modal = document.getElementById("jobModal");
-  if (!modal) return;
-
-  const logoUrl = job.logo_url || "";
-  const hasLogo = logoUrl && logoUrl.trim() !== "";
-
-  document.getElementById("modalLogo").innerHTML = hasLogo
-    ? `<img src="${logoUrl}" alt="logo" style="width:100%; height:100%; object-fit:contain; border-radius:inherit;">`
-    : `<i class="fas fa-building"></i>`;
-
-  document.getElementById("modalTitle").textContent =
-    job.title || "Untitled Role";
-  document.getElementById("modalCompany").textContent =
-    job.company || "Company Name";
-  document.getElementById("modalLocation").innerHTML =
-    `<i class="fas fa-map-marker-alt"></i> ${job.location || "Location"}`;
-
-  let tagsHtml = "";
-  if (job.job_type)
-    tagsHtml += `<span class="tag"><i class="fas fa-briefcase"></i> ${job.job_type}</span>`;
-  if (job.salary)
-    tagsHtml += `<span class="tag"><i class="fas fa-money-bill-wave"></i> ${job.salary}</span>`;
-  if (job.role_name)
-    tagsHtml += `<span class="tag"><i class="fas fa-layer-group"></i> ${job.role_name}</span>`;
-  document.getElementById("modalTags").innerHTML = tagsHtml;
-
-  document.getElementById("modalDescription").textContent =
-    job.description || "No description available.";
-  document.getElementById("modalPosted").textContent =
-    `Posted: ${new Date(job.created_at || Date.now()).toLocaleDateString()}`;
-  document.getElementById("modalApplied").style.display = "none";
-
-  document.getElementById("modalApplyBtnContainer").innerHTML = `
-        <button class="btn btn-primary" onclick="applyToJob(${job.id})">
-            Apply Now <i class="fas fa-arrow-right"></i>
-        </button>
-    `;
-
-  // Explicitly un-hide Job metadata if coming back from an application process
-  const modalLogo = document.getElementById("modalLogo");
-  const modalCompanyArea = document.getElementById("modalCompany");
-  const modalLocationArea = document.getElementById("modalLocation");
-
-  if (modalLogo) modalLogo.style.display = "block";
-  if (modalCompanyArea) modalCompanyArea.style.display = "block";
-  if (modalLocationArea) modalLocationArea.style.display = "block";
-
-  modal.classList.add("show");
-  document.body.style.overflow = "hidden"; // Prevent background scrolling
+    localStorage.setItem('selectedJobId', jobId);
+    window.location.href = 'job-details.html';
 };
 
 window.closeJobModal = function () {

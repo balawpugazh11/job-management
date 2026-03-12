@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Job | Recruiter | CareerPath</title>
+    <link rel="stylesheet" href="./style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="bg-secondary">
+    <header class="site-navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <a href="./index.html" class="nav-logo">
+                    <div class="brand-icon"><i class="fas fa-briefcase"></i></div>
+                    <span class="brand-text">CareerPath</span>
+                </a>
+                <nav class="nav-menu">
+                    <ul>
+                        <li><a href="./index.html">Home</a></li>
+                        <li><a href="./recruiter.html">Recruiter Dashboard</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="container main-content" style="padding-top: 3rem;">
+        <div style="max-width: 800px; margin: 0 auto;">
+            <div style="margin-bottom: 2rem;">
+                <h1 id="formTitle" style="font-size: 2.25rem; font-weight: 800; color: var(--text-main);">Post a Job</h1>
+                <p style="color: var(--text-muted);">Fill in the details to find the best candidates.</p>
+            </div>
+
+            <section class="card" style="padding: 2.5rem; background: var(--surface); border-radius: 16px; border: 1px solid var(--border);">
+                <form id="jobForm" class="modern-form-group">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                        <div>
+                            <label for="jobTitle">Job Title</label>
+                            <input type="text" id="jobTitle" class="modern-form-input" required placeholder="e.g. Lead Software Engineer">
+                        </div>
+                        <div>
+                            <label for="companyName">Company Name</label>
+                            <input type="text" id="companyName" class="modern-form-input" required placeholder="e.g. Google India">
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                        <div>
+                            <label for="jobLocation">Location</label>
+                            <input type="text" id="jobLocation" class="modern-form-input" required placeholder="e.g. Remote or Mumbai">
+                        </div>
+                        <div>
+                            <label for="jobType">Job Type</label>
+                            <select id="jobType" class="modern-form-input" required>
+                                <option value="Full-time">Full-time</option>
+                                <option value="Contract">Contract</option>
+                                <option value="Part-time">Part-time</option>
+                                <option value="Internship">Internship</option>
+                                <option value="Freelance">Freelance</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                        <div>
+                            <label for="jobSalary">Salary Range</label>
+                            <input type="text" id="jobSalary" class="modern-form-input" placeholder="e.g. ₹20L - ₹30L">
+                        </div>
+                        <div>
+                            <label for="jobRole">Role Category</label>
+                            <select id="jobRole" class="modern-form-input">
+                                <option value="Frontend">Frontend</option>
+                                <option value="Backend">Backend</option>
+                                <option value="Design">Design</option>
+                                <option value="Data">Data</option>
+                                <option value="Marketing">Marketing</option>
+                                <option value="DevOps">DevOps</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="jobDescription">Detailed Description</label>
+                        <textarea id="jobDescription" class="modern-form-input" rows="8" required placeholder="Describe responsibilities, requirements, and perks..."></textarea>
+                    </div>
+
+                    <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                        <button type="submit" class="btn btn-primary" style="flex: 2; padding: 1rem;">
+                            Save Changes <i class="fas fa-save" style="margin-left: 0.5rem;"></i>
+                        </button>
+                        <a href="recruiter.html" class="btn btn-outline" style="flex: 1; padding: 1rem; text-align: center; text-decoration: none;">
+                            Cancel
+                        </a>
+                    </div>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <script src="shared.js"></script>
+    <script src="recruiter-job-form.js"></script>
+</body>
+
+</html>

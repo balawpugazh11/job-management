@@ -1,3 +1,12 @@
+window.setRole = function(role) {
+    localStorage.setItem('role', role);
+    if (role === 'recruiter') {
+        window.location.href = 'recruiter.html';
+    } else {
+        window.location.href = 'jobs.html';
+    }
+};
+
 const API_URL = "/api/jobs";
 
 let jobs = [];
@@ -11,10 +20,30 @@ const locationFilter = document.getElementById("locationFilter");
 const typeFilter = document.getElementById("typeFilter");
 const searchBtn = document.getElementById("searchBtn");
 
-async function initJobsPage() {
-  if (!jobsList || !jobsLoading || !jobsCount) return;
-  setupSearchFilters();
-  await fetchJobsForFrontend();
+async function initHomePage() {
+  const navSearchInput = document.getElementById("navSearchInput");
+  const navSearchBtn = document.getElementById("navSearchBtn");
+
+  if (navSearchInput && navSearchBtn) {
+    const handleSearch = () => {
+      const query = navSearchInput.value.trim();
+      if (query) {
+        window.location.href = `jobs.html?q=${encodeURIComponent(query)}`;
+      } else {
+        window.location.href = 'jobs.html';
+      }
+    };
+
+    navSearchBtn.addEventListener("click", handleSearch);
+    navSearchInput.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") handleSearch();
+    });
+  }
+
+  // If this is the jobs page (detected by presence of jobsList), run its init
+  if (document.getElementById("jobsList")) {
+    await initJobsPage();
+  }
 }
 
 function setupSearchFilters() {
@@ -178,13 +207,20 @@ function renderJobsForFrontend(jobsToRender = jobs) {
 
     const logoUrl = job.logo_url || "";
     const hasLogo = logoUrl && logoUrl.trim() !== "";
+    
+    // Generate initials for placeholder
+    const companyName = job.company || "Company";
+    const initials = companyName.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+    const colors = ['#4a6cf7', '#00c985', '#facc15', '#ef4444', '#8b5cf6', '#ec4899'];
+    const colorIndex = (companyName.length % colors.length);
+    const avatarColor = colors[colorIndex];
 
     card.innerHTML = `
             <div class="job-card-header">
                 ${
                   hasLogo
                     ? `<img src="${logoUrl}" alt="${job.company || "Company"} logo" class="job-card-logo" onerror="this.style.display='none'">`
-                    : `<div class="job-card-logo-placeholder"><i class="fas fa-building"></i></div>`
+                    : `<div class="job-card-logo-placeholder" style="background: ${avatarColor}20; color: ${avatarColor}; border-color: ${avatarColor}40; font-weight: 800; font-size: 1.25rem;">${initials}</div>`
                 }
                 <div>
                     <h3 class="job-card-title">${job.title || "Untitled Role"}</h3>
@@ -230,6 +266,15 @@ function renderJobsForFrontend(jobsToRender = jobs) {
     jobsList.appendChild(card);
   });
 }
+
+window.setRole = function(role) {
+    localStorage.setItem('role', role);
+    if (role === 'recruiter') {
+        window.location.href = 'recruiter.html';
+    } else {
+        window.location.href = 'jobs.html';
+    }
+};
 
 function showJobsLoading(show) {
   if (jobsLoading) {
@@ -320,7 +365,7 @@ window.addEventListener("click", function (event) {
 });
 
 if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", initJobsPage);
+  document.addEventListener("DOMContentLoaded", initHomePage);
 } else {
-  initJobsPage();
+  initHomePage();
 }

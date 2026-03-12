@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recruiter Login | CareerPath</title>
+    <link rel="stylesheet" href="./style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .login-card {
+            max-width: 450px;
+            margin: 10vh auto;
+            background: var(--card-bg);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+        }
+        .login-header i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+        .login-header h2 {
+            font-size: 1.75rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+        .login-header p {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+    </style>
+</head>
+<body class="bg-secondary">
+    <div class="container">
+        <div class="login-card">
+            <div class="login-header">
+                <i class="fas fa-user-tie"></i>
+                <h2>Recruiter Login</h2>
+                <p>Welcome back! Please login to manage your job postings.</p>
+            </div>
+            <form id="recruiterLoginForm" class="modern-form-group">
+                <div style="text-align: left;">
+                    <label>Email Address</label>
+                    <input type="email" id="email" class="modern-form-input" required placeholder="recruiter@company.com" value="admin@techcorp.com">
+                </div>
+                <div style="text-align: left;">
+                    <label>Password</label>
+                    <input type="password" id="password" class="modern-form-input" required placeholder="••••••••" value="password123">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.85rem; margin-top: 1rem;">
+                    Login as Recruiter
+                </button>
+            </form>
+            <div style="margin-top: 2rem; border-top: 1px solid var(--border); padding-top: 1.5rem;">
+                <p style="font-size: 0.9rem; color: var(--text-muted);">
+                    Not a recruiter? <a href="index.html" style="color: var(--primary); text-decoration: none; font-weight: 600;">Go to Home</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="shared.js"></script>
+    <script>
+        document.getElementById('recruiterLoginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            localStorage.setItem('role', 'recruiter');
+            SharedData.showToast('Logged in successfully!');
+            setTimeout(() => {
+                window.location.href = 'recruiter.html';
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

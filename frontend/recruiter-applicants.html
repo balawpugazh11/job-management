@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Applicants | Recruiter | CareerPath</title>
+    <link rel="stylesheet" href="./style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="bg-secondary">
+    <header class="site-navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <a href="./index.html" class="nav-logo">
+                    <div class="brand-icon"><i class="fas fa-briefcase"></i></div>
+                    <span class="brand-text">CareerPath</span>
+                </a>
+                <nav class="nav-menu">
+                    <ul>
+                        <li><a href="./index.html">Home</a></li>
+                        <li><a href="./recruiter.html">Recruiter Dashboard</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="container main-content" style="padding-top: 2.5rem;">
+        <div class="page-header" style="margin-bottom: 2rem;">
+            <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 0.5rem;">
+                <h1 id="jobTitleHeader" style="font-size: 2.25rem; font-weight: 800; color: var(--text-main);">Applicants</h1>
+                <span id="jobTypeBadge" class="tag" style="padding: 0.35rem 0.75rem;">Full-time</span>
+            </div>
+            <p style="color: var(--text-muted); font-size: 1.1rem;">Review and manage statuses for candidates who applied to this role.</p>
+        </div>
+
+        <div class="card" style="padding: 0; overflow: hidden; border-radius: 16px; border: 1px solid var(--border); background: var(--surface);">
+            <div id="applicantsTable" style="overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                    <thead style="background: var(--surface-bg); border-bottom: 1px solid var(--border);">
+                        <tr>
+                            <th style="padding: 1.25rem 2rem; color: var(--text-muted); font-weight: 600; font-size: 0.85rem; text-transform: uppercase;">Candidate Name</th>
+                            <th style="padding: 1.25rem 2rem; color: var(--text-muted); font-weight: 600; font-size: 0.85rem; text-transform: uppercase;">Email</th>
+                            <th style="padding: 1.25rem 2rem; color: var(--text-muted); font-weight: 600; font-size: 0.85rem; text-transform: uppercase;">Applied Date</th>
+                            <th style="padding: 1.25rem 2rem; color: var(--text-muted); font-weight: 600; font-size: 0.85rem; text-transform: uppercase;">Current Status</th>
+                            <th style="padding: 1.25rem 2rem; color: var(--text-muted); font-weight: 600; font-size: 0.85rem; text-transform: uppercase; text-align: right;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="applicantsList">
+                        <!-- Loaded dynamically -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="emptyApplicantsState" style="display: none; text-align: center; padding: 5rem 2rem;">
+                <i class="fas fa-users-slash" style="font-size: 3.5rem; color: var(--border); margin-bottom: 1.5rem;"></i>
+                <h3 style="margin-bottom: 0.75rem;">No applicants yet</h3>
+                <p style="color: var(--text-muted); margin-bottom: 1rem;">This job hasn't received any applications yet.</p>
+                <a href="recruiter.html" class="btn btn-outline">Back to Dashboard</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 CareerPath. Recruiter Portal Explorer.</p>
+        </div>
+    </footer>
+
+    <script src="shared.js"></script>
+    <script src="recruiter-applicants.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareerPath | My Applications</title>
+  <link rel="stylesheet" href="./style.css" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+
+<body>
+  <header class="site-navbar">
+    <div class="nav-container">
+      <div class="nav-left">
+        <a href="./index.html" class="nav-logo">
+          <div class="brand-icon"><i class="fas fa-briefcase"></i></div>
+          <span class="brand-text">CareerPath</span>
+        </a>
+        <nav class="nav-menu">
+          <ul>
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="./jobs.html">Jobs</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="nav-right" style="display: flex; align-items: center; gap: 1rem">
+        <a href="my-applications.html" class="btn btn-primary active" style="padding: 0.5rem 1.25rem;">
+          My Applications
+        </a>
+        <a href="#profile" class="profile-icon">
+          <i class="fas fa-user"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content" style="padding-top: 3rem;">
+    <div class="page-header" style="margin-bottom: 2.5rem;">
+        <h1 style="font-size: 2.5rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.5rem;">Track Your Applications</h1>
+        <p style="color: var(--text-muted); font-size: 1.1rem;">Keep an eye on the status of your job applications in real-time.</p>
+    </div>
+
+    <div class="card" style="padding: 0; overflow: hidden; border-radius: 16px; border: 1px solid var(--border); background: var(--surface);">
+        <div id="applicationsTable" style="overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                <thead style="background: var(--surface-bg); border-bottom: 1px solid var(--border);">
+                    <tr>
+                        <th style="padding: 1.25rem 2rem; color: var(--text-muted); font-weight: 600; font-size: 0.85rem; text-transform: uppercase;">Job Role</th>
+                        <th style="padding: 1.25rem 2rem; color: var(--text-muted); font-weight: 600; font-size: 0.85rem; text-transform: uppercase;">Company</th>
+                        <th style="padding: 1.25rem 2rem; color: var(--text-muted); font-weight: 600; font-size: 0.85rem; text-transform: uppercase;">Applied On</th>
+                        <th style="padding: 1.25rem 2rem; color: var(--text-muted); font-weight: 600; font-size: 0.85rem; text-transform: uppercase;">Status</th>
+                        <th style="padding: 1.25rem 2rem; color: var(--text-muted); font-weight: 600; font-size: 0.85rem; text-transform: uppercase; text-align: right;">Action</th>
+                    </tr>
+                </thead>
+                <tbody id="applicationsList">
+                    <!-- Loaded dynamically -->
+                </tbody>
+            </table>
+        </div>
+
+        <div id="emptyState" style="display: none; text-align: center; padding: 6rem 2rem;">
+            <div style="width: 120px; height: 120px; background: var(--surface-bg); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 2rem auto; border: 1px solid var(--border);">
+                <i class="fas fa-folder-open" style="font-size: 3.5rem; color: var(--text-muted); opacity: 0.5;"></i>
+            </div>
+            <h3 style="font-size: 1.75rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.75rem;">You haven't applied to any jobs yet</h3>
+            <p style="color: var(--text-muted); margin-bottom: 2.5rem; font-size: 1.1rem; max-width: 450px; margin-inline: auto;">Your applications will appear here once you start applying. Your dream job is just a click away!</p>
+            <a href="jobs.html" class="btn btn-primary" style="padding: 1rem 2.5rem; border-radius: 30px; font-weight: 700;">
+                Browse Jobs <i class="fas fa-arrow-right" style="margin-left: 8px;"></i>
+            </a>
+        </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 CareerPath. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="shared.js"></script>
+  <script src="my-applications.js"></script>
+</body>
+
+</html>
