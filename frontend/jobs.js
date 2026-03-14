@@ -139,11 +139,15 @@ const oldSampleJobs = []; // Sample jobs preserved for posterity but no longer u
 async function fetchJobsForFrontend() {
   showJobsLoading(true);
   try {
-    // Simulated network delay
-    await new Promise((resolve) => setTimeout(resolve, 800));
-    
-    // Use SharedData helper
-    jobs = SharedData.getJobs();
+    // Try backend API first
+    const res = await fetch(API_URL);
+    if (res.ok) {
+      const data = await res.json();
+      jobs = Array.isArray(data) && data.length ? data : SharedData.getJobs();
+    } else {
+      jobs = SharedData.getJobs();
+    }
+
     currentFilteredJobs = jobs;
     renderJobsForFrontend();
   } catch (err) {

@@ -65,7 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
     window.updateStatus = (appId, newStatus) => {
         SharedData.updateApplicationStatus(appId, newStatus);
         renderApplicants(); // Re-render table locally
-        alert(`Status updated to ${newStatus}`);
+        SharedData.showToast(`Application status updated to ${newStatus}`, 'success');
     };
 
     renderApplicants();

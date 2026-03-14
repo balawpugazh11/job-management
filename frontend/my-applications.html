@@ -36,6 +36,9 @@
           <i class="fas fa-user"></i>
         </a>
       </div>
+      <button class="mobile-menu-btn" aria-label="Toggle navigation">
+        <i class="fas fa-bars"></i>
+      </button>
     </div>
   </header>
 
@@ -43,6 +46,25 @@
     <div class="page-header" style="margin-bottom: 2.5rem;">
         <h1 style="font-size: 2.5rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.5rem;">Track Your Applications</h1>
         <p style="color: var(--text-muted); font-size: 1.1rem;">Keep an eye on the status of your job applications in real-time.</p>
+    </div>
+
+    <!-- Email Filter Section -->
+    <div class="card" style="margin-bottom: 2rem; padding: 1.5rem; border-radius: 12px; background: var(--surface);">
+        <div style="display: flex; align-items: flex-end; gap: 1rem; flex-wrap: wrap;">
+            <div style="flex: 1; min-width: 250px;">
+                <label style="display: block; font-weight: 600; margin-bottom: 0.5rem; font-size: 0.9rem; color: var(--text-secondary);">Filter by Applicant Email</label>
+                <div style="position: relative;">
+                    <i class="fas fa-envelope" style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--text-muted);"></i>
+                    <input type="email" id="userEmailFilter" class="modern-form-input" placeholder="Enter your email to see your applications" style="padding-left: 2.75rem;">
+                </div>
+            </div>
+            <button id="syncBtn" class="btn btn-primary" style="padding: 0.85rem 1.5rem;">
+                <i class="fas fa-sync-alt" style="margin-right: 8px;"></i> Sync status
+            </button>
+        </div>
+        <p id="filterHelp" style="margin-top: 0.75rem; font-size: 0.85rem; color: var(--text-muted);">
+            <i class="fas fa-info-circle"></i> We use your email to fetch applications stored in your local browser profile.
+        </p>
     </div>
 
     <div class="card" style="padding: 0; overflow: hidden; border-radius: 16px; border: 1px solid var(--border); background: var(--surface);">

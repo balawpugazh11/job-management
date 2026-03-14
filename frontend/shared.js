@@ -111,6 +111,13 @@ const SharedData = {
         });
         SharedData.saveApplications(apps);
     },
+
+    getApplicationsByEmail: (email) => {
+        if (!email) return [];
+        return SharedData.getApplications().filter(app => 
+            app.applicantEmail && app.applicantEmail.toLowerCase() === email.toLowerCase()
+        );
+    },
     
     updateApplicationStatus: (appId, newStatus) => {
         const apps = SharedData.getApplications();
@@ -150,6 +157,25 @@ const SharedData = {
 
 // Global Listeners for shared functionality
 document.addEventListener('DOMContentLoaded', () => {
+    // Mobile navbar toggle
+    const navbar = document.querySelector('.site-navbar');
+    const mobileToggle = document.querySelector('.mobile-menu-btn');
+    if (navbar && mobileToggle) {
+        mobileToggle.setAttribute('aria-expanded', 'false');
+        mobileToggle.addEventListener('click', () => {
+            const isOpen = navbar.classList.toggle('mobile-open');
+            mobileToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+    }
+
+    // Close mobile menu when a nav link is clicked
+    document.body.addEventListener('click', (e) => {
+        const navLink = e.target.closest('.nav-menu a');
+        if (navLink && navbar && navbar.classList.contains('mobile-open')) {
+            navbar.classList.remove('mobile-open');
+        }
+    });
+
     // Profile Icon Click
     document.body.addEventListener('click', (e) => {
         const profileIcon = e.target.closest('.profile-icon');

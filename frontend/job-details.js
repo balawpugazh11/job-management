@@ -9,9 +9,23 @@ document.addEventListener('DOMContentLoaded', async () => {
         return;
     }
 
-    // Load from SharedData
-    const jobs = SharedData.getJobs();
-    const job = jobs.find(j => j.id == jobId);
+    let job = null;
+
+    // Try backend first
+    try {
+        const res = await fetch(`/api/jobs/${jobId}`);
+        if (res.ok) {
+            job = await res.json();
+        }
+    } catch (e) {
+        console.warn('Failed to load job from API, falling back to local storage');
+    }
+
+    // Fallback to SharedData if needed
+    if (!job) {
+        const jobs = SharedData.getJobs();
+        job = jobs.find(j => String(j.id) === String(jobId));
+    }
 
     if (!job) {
         loadingElem.style.display = 'none';
@@ -37,20 +51,23 @@ document.addEventListener('DOMContentLoaded', async () => {
     loadingElem.style.display = 'none';
     detailsContainer.style.display = 'block';
 
-    // Check if already applied
-    const applications = SharedData.getApplications();
-    const hasApplied = applications.some(app => app.jobId == jobId);
-    
-    if (hasApplied) {
-        const applyBtn = document.querySelector('.sidebar-card .btn-primary');
-        if (applyBtn) {
-            applyBtn.innerHTML = '<i class="fas fa-check-circle" style="margin-right: 0.5rem;"></i> Already Applied';
-            applyBtn.classList.remove('btn-primary');
-            applyBtn.classList.add('btn-outline');
-            applyBtn.style.color = 'var(--success)';
-            applyBtn.style.borderColor = 'var(--success)';
-            applyBtn.disabled = true;
-            applyBtn.onclick = null;
+    // Check if already applied (scoped to saved email)
+    const savedEmail = localStorage.getItem('lastUserEmail');
+    if (savedEmail) {
+        const applications = SharedData.getApplicationsByEmail(savedEmail);
+        const hasApplied = applications.some(app => app.jobId == jobId);
+        
+        if (hasApplied) {
+            const applyBtn = document.querySelector('.sidebar-card .btn-primary');
+            if (applyBtn) {
+                applyBtn.innerHTML = '<i class="fas fa-check-circle" style="margin-right: 0.5rem;"></i> Already Applied';
+                applyBtn.classList.remove('btn-primary');
+                applyBtn.classList.add('btn-outline');
+                applyBtn.style.color = 'var(--success)';
+                applyBtn.style.borderColor = 'var(--success)';
+                applyBtn.disabled = true;
+                applyBtn.onclick = null;
+            }
         }
     }
 });
